@@ -1,0 +1,9 @@
+# Assets and credits
+
+- Terrain Tiles was accessed on 2026-12-13 from https://registry.opendata.aws/terrain-tiles. Mapzen. Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. Data interpolated, rescaled, mirrored and sculpted to create a fictional alpine race course. Not for navigation. See https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+- Kloppenheim 06 (Pure Sky) by Greg Zaal and Jarod Guest via Poly Haven, CC0. https://polyhaven.com/a/kloppenheim_06_puresky
+- Barlow and Barlow Condensed by Jeremy Tribby, SIL Open Font License 1.1 via Fontsource. Three.js, MIT.
+
+- Cliff Side by Dario Barresi, James Ray Cock and Jenelle van Heerden via Poly Haven, CC0. https://polyhaven.com/a/cliff_side
+- United States 3DEP terrain data courtesy of the U.S. Geological Survey via Mapzen Terrain Tiles. Grand Canyon and Mount St. Helens elevations were resampled, displaced and sculpted for fictional courses.
+- Rock 06 by Rob Tuytel via Poly Haven, CC0. https://polyhaven.com/a/rock_06

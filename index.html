@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#142435"><title>越岭 · FROSTLINE</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<style>body{background:#101e2b;margin:0;color:white}#boot{position:fixed;inset:0;display:grid;place-content:center;background:#101e2b;z-index:100;text-align:center;font:600 14px system-ui;letter-spacing:4px}#boot img{width:176px;margin:0 auto 20px}</style>
+  <script type="module" crossorigin src="./assets/index-vUcaG6Um.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DZXS-Hm5.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BY3eo84j.css">
+</head>
+<body data-phase="menu">
+<div id="boot"><img src="./word.svg" alt="FROSTLINE"><span>正在加载飞行空域</span></div>
+<canvas id="scene"></canvas>
+<div id="grade"></div>
+<div id="flare"></div>
+<div id="home">
+ <header><div class="series"><svg viewBox="0 0 80 54"><path fill="currentColor" d="M0 51 34 1l13 19 6-9 27 40H61L53 37l-7 10-12-19-15 23zM26 51l8-13 8 13z"/></svg><div>ALPINE <b>AIR RACE</b></div></div>
+ <nav><button id="personalize" aria-label="个性化" title="个性化"><span data-icon="palette"></span>个性化</button><button id="guide" data-icon="book" aria-label="飞行指南" title="飞行指南"></button><button id="config" aria-label="游戏设置" title="游戏设置" data-icon="gear"></button><button id="mute" aria-label="切换声音" title="切换声音" data-icon="volume"></button><button id="screen" aria-label="全屏" title="全屏" data-icon="screen"></button></nav></header>
+ <main>
+  <div class="title"><img src="./word.svg" alt="FROSTLINE"><div class="brand"><i></i><i></i><i></i><b>越 岭</b><em></em></div></div>
+  <section class="menu">
+   <div id="modes" class="seg" aria-label="游戏模式">
+    <button id="race"><span data-icon="flag"></span>航线竞速</button><button id="endless"><span data-icon="infinity"></span>无限生存</button><button id="roam"><span data-icon="compass"></span>自由畅游</button>
+   </div>
+   <button class="primary" id="start"><span data-icon="start"></span><b>开始竞速</b><small>ENTER <span data-icon="enter"></span></small></button>
+   <button id="events"><span data-icon="sliders"></span><span id="configureTitle">航线与难度</span><em></em><span data-icon="chevron"></span></button>
+   <button id="garage"><span data-icon="hangar"></span>飞行机库<em></em><span data-icon="chevron"></span></button>
+  </section>
+ </main>
+ <footer><button id="location" class="track" aria-label="更换地图"><span data-icon="pin"></span><div><strong></strong><small></small></div><span class="swap">切换地图<span data-icon="chevron"></span></span><hr><div>9.60 <i>KM</i></div><div>20 <i>航门</i></div></button>
+ <div class="best"><span data-icon="cup"></span>个人最佳 <b id="record">--:--.--</b></div></footer>
+ <div id="lobby" hidden>
+  <div id="orbit"><span>↔　拖动旋转</span></div>
+  <aside>
+   <div class="paneHead"><div><h4></h4><h1></h1></div><button id="done">完成<span data-icon="chevron"></span></button></div>
+   <section id="options">
+    <h3>飞行空域</h3><div id="mapList"></div>
+    <div id="raceType"><h3>竞速规则</h3><div class="seg" id="rules"><button>计时竞速</button><button>限时突围</button></div></div>
+    <h3 id="difficultyTitle">难度 <small id="km"></small></h3>
+    <div class="seg" id="levels"><button>简单</button><button>普通</button><button>困难</button></div>
+    <p id="brief"></p>
+   </section>
+   <section id="models">
+    <div id="families" class="seg" role="tablist" aria-label="机型系列">
+     <button role="tab" id="classicFamily" aria-controls="fleet">经典机型 <span>08</span></button>
+     <button role="tab" id="nebulaFamily" aria-controls="fleet">星际机型 <span>04</span></button>
+     <button role="tab" id="legendFamily" aria-controls="fleet">神话机型 <span>08</span></button>
+    </div>
+    <div class="subhead"><h3 id="craftName" aria-live="polite"></h3><small id="number"></small></div>
+    <div id="fleet" role="tabpanel"></div>
+    <div id="maneuver" hidden><span id="linkage"></span><button id="compareCraft" hidden></button><button id="motionDemo" aria-pressed="false">姿态演示</button></div>
+    <h3>涂装 <small id="finishName"></small></h3>
+    <div id="palette"></div>
+    <div class="subhead"><h3>自定义主色</h3><button id="resetPaint">恢复预设</button></div>
+    <div id="paint"><div id="sv"><i></i></div><div id="hue"><i></i></div><label><input type="color" aria-label="精确调色" id="tint"><span></span></label></div>
+   </section>
+  </aside>
+ </div>
+ <div id="waiting" hidden>正在切换空域</div>
+</div>
+<button id="skipLaunch" hidden>跳过起飞<span data-icon="chevron"></span></button>
+<div id="hud" hidden>
+ <div id="roamHud" hidden>
+  <div id="bearing"><b></b><small id="incline"></small><span></span></div>
+  <div id="place"></div>
+  <div id="edgeHint" hidden></div>
+  <div id="freeTip"></div>
+  <button id="photo" title="纯净视角 (H)" aria-label="纯净视角"><span data-icon="frame"></span></button>
+  <div id="cleanHint" hidden>轻触或按 H 恢复飞行界面</div>
+ </div>
+ <div id="receipt" role="status" hidden><span></span><b></b></div>
+ <header><div class="timing"><span id="timingLabel">竞速时间</span><strong id="clock">00:00.00</strong></div>
+ <div class="route"><div><span><span id="gateLabel">航门</span> <b id="counter">01</b> / 20</span><span id="faults"></span></div><div id="progress"></div></div>
+ <button id="pause" data-icon="pause" title="暂停 (Esc)" aria-label="暂停"></button></header>
+ <div id="target"></div><div id="aim"><svg viewBox="0 0 60 29" fill="none" stroke="white" stroke-width="2"><path d="M2 18H23M37 18H58M30 11V2"/><circle cx="30" cy="18" r="7"/></svg></div>
+ <div id="call"></div><div id="alert" hidden></div><div id="status"></div>
+ <div id="survival" hidden><div id="life"></div><div id="lvl"></div><div class="xp"><i></i></div></div>
+ <div id="loadout"><div id="modules"></div><div id="nextDraw"></div><div id="roundData"></div></div>
+ <div id="threat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 20h20zM12 8v6m0 2v2"/></svg><span id="dangerText"></span><b id="eta"></b><i id="etaBar"></i></div>
+ <div id="sector" hidden></div>
+ <div id="chief" hidden>异晶首领<div><i></i></div></div>
+ <div id="warning">↑ 立即拉升</div>
+ <div class="gauge speed"><div><b id="speed"></b> KM/H</div><span data-icon="boost"></span><div class="tank"><div id="fuel"></div></div></div>
+ <div class="gauge height"><div><b id="height"></b> M</div><label>离地高度</label></div>
+ <div id="stock"></div><div id="wind" hidden></div><div id="sight" hidden></div><div id="tip">W / S 升降　 A / D 转向　 空格 加力</div>
+ <div class="touch">
+ <div id="stick"><div></div></div>
+ <div id="liftButtons"><button id="ascend" aria-label="上升">↑</button><button id="descend" aria-label="下降">↓</button></div>
+ <button id="jet" aria-label="按住加力"><span data-icon="boost"></span>加力</button>
+ </div>
+</div>
+<div id="impact"></div>
+<div id="film" hidden>
+ <div><strong>飞行回放</strong><span id="tour">拖动环绕　·　滚轮或双指缩放</span><button id="stop">结束回放</button></div>
+ <aside class="cameraPad"><button id="far" aria-label="拉远">−</button><b id="range">24 M</b><button id="near" aria-label="拉近">＋</button></aside>
+ <div><button id="playback">暂停</button><button id="rate">1×</button><input aria-label="回放进度" type="range" id="scrub" min="0" step="0.01"><span id="stamp"></span><button id="angles" title="回到机尾 (C)">回正</button></div>
+</div>
+<div id="overlay" hidden>
+ <article role="dialog" aria-modal="true" aria-labelledby="caption">
+ <button id="back" data-icon="close" aria-label="返回"></button>
+ <h4></h4><h1 id="caption"></h1>
+ <div id="content"></div><section id="actions"></section>
+ </article>
+</div>
+</body></html>
